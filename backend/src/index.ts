@@ -1,0 +1,22 @@
+ import express from "express";
+ import cors from "cors";
+ import dotenv from "dotenv";
+ import { connectDB } from "./config/db";
+ import { authRouter } from "./routes/auth";
+ import { foldersRouter } from "./routes/folders";
+ import { filesRouter } from "./routes/files";
+ import { sharesRouter } from "./routes/shares";
+ import { publicRouter } from "./routes/public";
+ dotenv.config();
+ const app = express();
+ app.use(cors());
+ app.use(express.json());
+ app.use("/api/auth", authRouter);
+ app.use("/api/folders", foldersRouter);
+ app.use("/api/files", filesRouter);
+ app.use("/api/shares", sharesRouter);
+ app.use("/api/public", publicRouter);
+ const port = Number(process.env.PORT || 5000);
+ connectDB(process.env.MONGO_URI || "").then(() => {
+  app.listen(port, () => console.log(`API running on http://localhost:${port}`));
+ });
